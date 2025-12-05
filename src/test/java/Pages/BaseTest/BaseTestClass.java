@@ -1,31 +1,37 @@
-package BaseTest;
+package Pages.BaseTest;
 
+import Pages.Account.LoginPage;
+import Pages.Account.RegisterPage;
 import Pages.HomePage;
 import Pages.PhonesIPDAsPage;
 import Pages.SoftwarePage;
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.BeforeClass;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 
 import java.time.Duration;
 
 public class BaseTestClass {
-
     protected WebDriver driver;
     protected WebDriverWait wait;
 
     protected HomePage homePage;
     protected SoftwarePage softwarePage;
     protected PhonesIPDAsPage phonesIPDAsPage;
+    protected LoginPage loginPage;
+    protected RegisterPage registerPage;
 
-    @BeforeClass
-    public void setup() {
+    @Before
+    public void setUp() {
 
         WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
+        driver = new FirefoxDriver();
         wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
         driver.manage().window().maximize();
@@ -34,10 +40,10 @@ public class BaseTestClass {
         homePage = new HomePage(driver, wait);
     }
 
-    @AfterClass
+    @After
     public void teardown() {
-        if (driver != null) {
+
             driver.quit();
-        }
+
     }
 }

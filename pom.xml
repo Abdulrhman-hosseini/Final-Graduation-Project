@@ -56,6 +56,13 @@
             <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
+
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.17</version> <!-- نفس نسخة slf4j الموجودة عندك -->
+        </dependency>
     </dependencies>
 
 </project>
